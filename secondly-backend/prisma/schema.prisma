@@ -1,0 +1,35 @@
+// Prisma schema untuk Secondly — katalog barang bekas + JWT Auth
+// Dokumentasi: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Model pengguna untuk autentikasi JWT (password disimpan dalam bentuk hash bcrypt)
+model User {
+  id        Int      @id @default(autoincrement())
+  nama      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+/// Model utama aplikasi: satu produk barang bekas di katalog
+model Produk {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique
+  kategori  String
+  harga     Int
+  kondisi   String
+  status    String   @default("Tersedia")
+  createdAt DateTime @default(now())
+
+  @@map("produk")
+}

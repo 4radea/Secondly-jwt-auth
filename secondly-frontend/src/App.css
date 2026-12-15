@@ -1,0 +1,375 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+  color: #0f172a;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header {
+  background: #071a35;
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+
+.header p {
+  color: #cbd5e1;
+}
+
+.ringkasan {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.ringkasan div {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  flex: 1;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.ringkasan h3 {
+  color: #475569;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.ringkasan p {
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+}
+
+.form-tambah, .daftar-produk-container {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.form-tambah h2, .daftar-produk-container h2 {
+  color: #071a35;
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #334155;
+  font-size: 14px;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+button {
+  background: #0b2d59;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+.grid-produk {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.kartu-produk {
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.kartu-produk h3 {
+  color: #0f172a;
+  margin: 6px 0;
+  font-size: 18px;
+}
+
+.badge-kategori {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.kondisi {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.harga {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0b2d59;
+  margin-bottom: 8px;
+}
+
+.status.tersedia {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.pesan-kosong {
+  text-align: center;
+  color: #64748b;
+  font-style: italic;
+  padding: 40px 0;
+}
+
+.status.terjual {
+  display: inline-block;
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.aksi-kartu {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-status {
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 8px;
+  font-size: 12px;
+  margin-top: 0;
+}
+
+.btn-status:hover {
+  background: #cbd5e1;
+}
+
+.btn-hapus {
+  background: #ef4444;
+  color: white;
+  padding: 8px;
+  font-size: 12px;
+  margin-top: 0;
+  width: auto;
+  padding-inline: 12px;
+}
+
+.btn-hapus:hover {
+  background: #dc2626;
+}
+
+/* Autentikasi (Login / Register) & info user di header */
+.header-user {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(203, 213, 225, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.header-user-info {
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.btn-logout {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 14px;
+  font-size: 13px;
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.btn-logout:hover {
+  background: #dc2626;
+}
+
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 32px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
+}
+
+.auth-card h2 {
+  color: #071a35;
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.auth-subtitle {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.auth-tab {
+  margin-top: 0;
+  padding: 9px 12px;
+  background: transparent;
+  color: #475569;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.auth-tab:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.auth-tab.active {
+  background: #071a35;
+  color: #ffffff;
+}
+
+.auth-tab.active:hover {
+  background: #0b2d59;
+  color: #ffffff;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.auth-demo-hint {
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #475569;
+  text-align: center;
+}
+
+.auth-demo-hint code {
+  background: #e2e8f0;
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #0f172a;
+}
+
+/* Tampilan mobile: form dan daftar produk ditumpuk satu kolom */
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .ringkasan {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .form-tambah,
+  .daftar-produk-container {
+    padding: 18px;
+  }
+}
