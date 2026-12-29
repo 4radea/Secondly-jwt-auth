@@ -175,3 +175,10 @@ Rancangan arsitektur lengkap beserta diagram *trust boundary* tersedia di [`docs
 - **Endpoint AI Terproteksi (`secondly-backend/src/ai/ai.controller.ts` & `ai.service.ts`):** `POST /ai/draft-produk` diproteksi `JwtAuthGuard`, dibatasi 10 request/menit, memvalidasi input memakai `DraftProdukAiDto` (5–500 karakter), dan memanggil **Google Gemini API** (`gemini-3.5-flash-lite`) menggunakan `GEMINI_API_KEY` yang hanya disimpan di `secondly-backend/.env` (dikirim lewat header `x-goog-api-key`).
 - **Normalisasi Output & Pertahanan Prompt Injection (`secondly-backend/src/ai/ai.normalizer.ts`):** Fungsi `normalize()` memvalidasi ulang seluruh field JSON hasil model (`nama`, `kategori`, `harga`, `kondisi`) terhadap whitelist dan batas angka yang sah, serta menerapkan nilai fallback aman apabila model mengembalikan format tidak valid atau balasan mentah seperti `HACKED`.
 - **Prinsip *Human-in-the-Loop* (`secondly-frontend/src/components/FormTambahProduk.jsx` & `src/App.jsx`):** Hasil AI hanya mengisi form sebagai draf (endpoint AI tidak pernah menulis ke PostgreSQL). Pengguna wajib meninjau lalu menekan tombol **Konfirmasi & Tambah Produk** agar data benar-benar tersimpan.
+
+## Deployment Production (Pekan 14)
+
+- **Frontend (Vercel — React + Vite):** https://secondly-frontend-seven.vercel.app
+- **Backend (Vercel Serverless — NestJS 12):** https://secondly-backend.vercel.app (Health check: `GET /health`)
+- **Database Production:** Neon Managed PostgreSQL (AWS Asia Pacific 1 — Singapore) dengan migrasi non-interaktif `prisma migrate deploy`.
+- **Akun Demo Production:** `demo@secondly.id` / `rahasia123`
