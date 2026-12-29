@@ -6,7 +6,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
+import { RateLimit } from '../common/rate-limit.guard.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { AiService } from './ai.service.js';
 import { DraftProdukAiDto } from './dto/draft-produk-ai.dto.js';
@@ -24,7 +24,7 @@ export class AiController {
 
   @Post('draft-produk')
   @HttpCode(HttpStatus.OK)
-  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @RateLimit({ limit: 10, ttl: 60_000 })
   buatDraftProduk(@Body() dto: DraftProdukAiDto) {
     return this.aiService.buatDraftProduk(dto);
   }
