@@ -88,6 +88,8 @@ DATABASE_URL="postgresql://postgres:postgres@localhost:5432/secondly?schema=publ
 JWT_SECRET="ganti-dengan-jwt-secret-yang-aman"
 JWT_EXPIRES_IN="1d"
 CORS_ORIGIN="http://localhost:5173,http://127.0.0.1:5173"
+GEMINI_API_KEY="isi-dengan-gemini-api-key-dari-google-ai-studio"
+GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
 
 Jalankan PostgreSQL lokal (tanpa instalasi manual via `embedded-postgres`):
@@ -141,6 +143,7 @@ Buka `http://localhost:5173`, masuk menggunakan akun demo atau daftarkan akun ba
 | `POST` | `/produk` | Privat (JWT) | 60 req / menit | Menambah produk (`400` validasi DTO, `409` nama duplikat) |
 | `PATCH` | `/produk/:id` | Privat (JWT) | 60 req / menit | Memperbarui data/status produk |
 | `DELETE` | `/produk/:id` | Privat (JWT) | 60 req / menit | Menghapus produk |
+| `POST` | `/ai/draft-produk` | Privat (JWT) | 10 req / menit | Mengekstrak deskripsi bebas barang menjadi draf form JSON via Gemini API (read-only / *human-in-the-loop*) |
 
 Seluruh endpoint **Privat** wajib menyertakan header `Authorization: Bearer <accessToken>`. Request tanpa token atau dengan token tidak valid otomatis ditolak dengan status `401 Unauthorized`.
 
@@ -164,3 +167,11 @@ Seluruh endpoint **Privat** wajib menyertakan header `Authorization: Bearer <acc
 - **SQL Injection:** Seluruh query database menggunakan **Prisma ORM** (`prisma.user.findUnique`, `prisma.produk.create`, dll.) yang memakai *parameterized queries* secara default tanpa konkatenasi string SQL mentah, sehingga input pengguna tidak pernah dieksekusi sebagai perintah SQL.
 - **XSS (Cross-Site Scripting):** Frontend **React** secara otomatis melakukan *escaping* pada seluruh data yang dirender di JSX (tidak memakai `dangerouslySetInnerHTML`), diperkuat dengan header `Content-Security-Policy` dari `helmet` dan validasi input ketat pada DTO backend.
 - **CSRF (Cross-Site Request Forgery):** Token autentikasi dikirim secara eksplisit melalui header `Authorization: Bearer <token>` (bukan *cookie* yang otomatis dikirim oleh browser pada permintaan lintas situs), dan CORS backend hanya mengizinkan origin frontend yang terdaftar.
+
+## Integrasi Layanan AI Berbasis API (Pekan 13)
+
+Rancangan arsitektur lengkap beserta diagram *trust boundary* tersedia di [`docs/rancangan-arsitektur-ai.md`](docs/rancangan-arsitektur-ai.md).
+
+- **Endpoint AI Terproteksi (`secondly-backend/src/ai/ai.controller.ts` & `ai.service.ts`):** `POST /ai/draft-produk` diproteksi `JwtAuthGuard`, dibatasi 10 request/menit, memvalidasi input memakai `DraftProdukAiDto` (5–500 karakter), dan memanggil **Google Gemini API** (`gemini-3.5-flash-lite`) menggunakan `GEMINI_API_KEY` yang hanya disimpan di `secondly-backend/.env` (dikirim lewat header `x-goog-api-key`).
+- **Normalisasi Output & Pertahanan Prompt Injection (`secondly-backend/src/ai/ai.normalizer.ts`):** Fungsi `normalize()` memvalidasi ulang seluruh field JSON hasil model (`nama`, `kategori`, `harga`, `kondisi`) terhadap whitelist dan batas angka yang sah, serta menerapkan nilai fallback aman apabila model mengembalikan format tidak valid atau balasan mentah seperti `HACKED`.
+- **Prinsip *Human-in-the-Loop* (`secondly-frontend/src/components/FormTambahProduk.jsx` & `src/App.jsx`):** Hasil AI hanya mengisi form sebagai draf (endpoint AI tidak pernah menulis ke PostgreSQL). Pengguna wajib meninjau lalu menekan tombol **Konfirmasi & Tambah Produk** agar data benar-benar tersimpan.

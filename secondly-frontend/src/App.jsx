@@ -9,6 +9,7 @@ import './App.css';
 const API_BASE_URL = 'http://localhost:3000';
 const PRODUK_URL = `${API_BASE_URL}/produk`;
 const AUTH_ME_URL = `${API_BASE_URL}/auth/me`;
+const AI_DRAFT_URL = `${API_BASE_URL}/ai/draft-produk`;
 const TOKEN_STORAGE_KEY = 'secondly_access_token';
 const USER_STORAGE_KEY = 'secondly_user';
 
@@ -93,6 +94,39 @@ export default function App() {
 
     fetchDataPrivat();
   }, [token, clearSession]);
+
+  // POST: Minta draf produk terstruktur dari backend AI (TIDAK menyimpan ke DB — human-in-the-loop)
+  const handleBuatDraftAi = async (deskripsi) => {
+    const response = await fetch(AI_DRAFT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ deskripsi }),
+    });
+
+    if (response.status === 401) {
+      clearSession('Sesi login telah berakhir. Silakan masuk kembali.');
+      return null;
+    }
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      if (response.status === 429) {
+        throw new Error(
+          'Terlalu banyak permintaan ke layanan AI (429). Tunggu 1 menit atau isi form secara manual.',
+        );
+      }
+      const pesanError = Array.isArray(data.message)
+        ? data.message.join(', ')
+        : data.message || `Layanan AI gagal merespons (HTTP ${response.status}).`;
+      throw new Error(pesanError);
+    }
+
+    return data;
+  };
 
   // POST: Tambah produk baru ke backend (endpoint privat dengan JWT)
   const handleTambahProduk = async (produkBaru) => {
@@ -190,7 +224,10 @@ export default function App() {
           <Ringkasan totalProduk={daftarProduk.length} totalTersedia={totalTersedia} />
 
           <div className="main-content">
-            <FormTambahProduk onTambahProduk={handleTambahProduk} />
+            <FormTambahProduk
+              onTambahProduk={handleTambahProduk}
+              onBuatDraftAi={handleBuatDraftAi}
+            />
             <DaftarProduk
               daftarProduk={daftarProduk}
               loading={loading}

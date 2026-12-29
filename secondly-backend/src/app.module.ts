@@ -7,10 +7,11 @@ import { AppService } from './app.service.js';
 import { ProdukModule } from './produk/produk.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { AiModule } from './ai/ai.module.js';
 
 @Module({
   imports: [
-    // Memuat variabel dari file .env (DATABASE_URL, JWT_SECRET, CORS_ORIGIN)
+    // Memuat variabel dari file .env (DATABASE_URL, JWT_SECRET, CORS_ORIGIN, GEMINI_API_KEY)
     ConfigModule.forRoot({ isGlobal: true }),
     // Rate limiting global: maks 60 request / menit per IP
     // Endpoint sensitif (/auth/login & /auth/register) dibatasi lebih ketat (5 / menit)
@@ -23,6 +24,7 @@ import { AuthModule } from './auth/auth.module.js';
     PrismaModule,
     AuthModule,
     ProdukModule,
+    AiModule,
   ],
   controllers: [AppController],
   providers: [
