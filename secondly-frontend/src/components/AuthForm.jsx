@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { API_BASE_URL } from '../config/api';
 
-const AUTH_API_URL = 'http://localhost:3000/auth';
+const AUTH_API_URL = `${API_BASE_URL}/auth`;
 
 export default function AuthForm({ onLoginSuccess, initialError = '' }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'

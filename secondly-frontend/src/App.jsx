@@ -4,9 +4,9 @@ import Ringkasan from './components/Ringkasan';
 import FormTambahProduk from './components/FormTambahProduk';
 import DaftarProduk from './components/DaftarProduk';
 import AuthForm from './components/AuthForm';
+import { API_BASE_URL } from './config/api';
 import './App.css';
 
-const API_BASE_URL = 'http://localhost:3000';
 const PRODUK_URL = `${API_BASE_URL}/produk`;
 const AUTH_ME_URL = `${API_BASE_URL}/auth/me`;
 const AI_DRAFT_URL = `${API_BASE_URL}/ai/draft-produk`;

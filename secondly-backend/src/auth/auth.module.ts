@@ -10,12 +10,17 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
+        const secret = configService.get<string>('JWT_SECRET')?.trim();
+        if (!secret) {
+          throw new Error(
+            'JWT_SECRET wajib diatur melalui environment variable (.env atau konfigurasi platform hosting).',
+          );
+        }
+
         const expiresIn = (configService.get<string>('JWT_EXPIRES_IN') ??
           '1d') as JwtSignOptions['expiresIn'];
         return {
-          secret:
-            configService.get<string>('JWT_SECRET') ??
-            'secondly-jwt-secret-dev-ganti-di-produksi-2026',
+          secret,
           signOptions: { expiresIn },
         };
       },

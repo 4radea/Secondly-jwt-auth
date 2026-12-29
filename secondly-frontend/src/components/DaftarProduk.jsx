@@ -14,7 +14,7 @@ export default function DaftarProduk({
         {loading ? (
             <p className="pesan-kosong">Memuat data katalog dari server...</p>
         ) : errorServer ? (
-            <p className="alert-error">{errorServer} (Pastikan backend NestJS aktif di port 3000)</p>
+            <p className="alert-error">{errorServer} (Periksa koneksi ke server backend)</p>
         ) : daftarProduk.length === 0 ? (
             <p className="pesan-kosong">Belum ada data Produk.</p>
         ) : (
